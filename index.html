@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Niharika Kadu, first-year Bachelor of Computer Applications student.">
-  <meta name="theme-color" content="#f8f6f0">
+  <meta name="theme-color" content="#101115">
   <title>Niharika Kadu | Portfolio</title>
   <!-- Profile details are limited to information supplied by the family. -->
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f8f6f0;
-      --ink: #211b2c;
-      --muted: #574e62;
-      --line: #dcd5e1;
-      --violet: #4b2a71;
+      color-scheme: dark;
+      --paper: #101115;
+      --ink: #efedf3;
+      --muted: #b5b1bf;
+      --line: #33313b;
+      --violet: #c4b4e5;
       --serif: Georgia, 'Times New Roman', serif;
       font: 100%/1.55 system-ui, sans-serif;
     }
@@ -62,14 +62,14 @@
       min-height: 3.2rem;
       padding: .65rem 1.1rem;
       border-radius: .55rem;
-      background: var(--ink);
-      color: #fff;
+      background: var(--violet);
+      color: #17131f;
       font-size: .875rem;
       font-weight: 700;
       transition: background .2s, transform .2s;
     }
 
-    .button:hover { background: var(--violet); transform: translateY(-2px); }
+    .button:hover { background: #dfd3f4; transform: translateY(-2px); }
 
     .art {
       position: relative;
@@ -78,12 +78,12 @@
       place-items: center;
       overflow: hidden;
       aspect-ratio: 1.07;
-      border: 1px solid #d3c8e0;
+      border: 1px solid #373241;
       border-radius: 1.4rem;
       background:
-        radial-gradient(ellipse at 79% 20%, #f3ebfc, transparent 52%),
-        radial-gradient(ellipse at 16% 95%, #a684c4, transparent 65%),
-        #d6c1e7;
+        radial-gradient(ellipse at 79% 20%, #352a43, transparent 52%),
+        radial-gradient(ellipse at 16% 95%, #201d2b, transparent 65%),
+        #17171e;
     }
 
     .art::before, .art::after {
@@ -92,14 +92,14 @@
       z-index: -1;
       width: 75%;
       height: 55%;
-      border: 1px solid #fff9;
+      border: 1px solid #c4b4e542;
       border-radius: 50%;
       transform: rotate(-38deg);
     }
 
     .art::after { width: 94%; height: 69%; }
-    .monogram { color: #39204f; font: italic 400 clamp(5rem, 13vw, 11rem)/1 var(--serif); letter-spacing: -.13em; padding-right: .13em; }
-    .spark { position: absolute; color: #4b2a71; font-size: clamp(1.2rem, 3vw, 2.3rem); }
+    .monogram { color: #d1c3eb; font: italic 400 clamp(5rem, 13vw, 11rem)/1 var(--serif); letter-spacing: -.13em; padding-right: .13em; }
+    .spark { position: absolute; color: #c4b4e5; font-size: clamp(1.2rem, 3vw, 2.3rem); }
     .spark.top { top: 16%; right: 17%; }
     .spark.bottom { bottom: 15%; left: 14%; font-size: 1.2rem; }
 
@@ -111,7 +111,7 @@
       padding: clamp(1.4rem, 4vw, 2.5rem);
       border: 1px solid var(--line);
       border-radius: 1.15rem;
-      background: #fffcf8;
+      background: #191a20;
       scroll-margin-top: 1rem;
     }
 
@@ -120,6 +120,39 @@
     .year, .footer { color: var(--muted); font-size: .875rem; }
     .year { margin: 0; }
     .footer { min-height: 5rem; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    .projects { margin-top: .85rem; }
+    .projects p { margin: 0; color: var(--muted); }
+    .art::before, .art::after { animation: orbit-in 1.35s ease-out both; }
+    .art::after { animation-delay: .12s; }
+    .hero > div:first-child { animation: rise-in .65s ease-out both; }
+    .art { animation: rise-in .8s .13s ease-out both; }
+    .monogram { animation: rise-in .85s .24s ease-out both; }
+    .spark { animation: glint 1.4s .4s ease-out both; }
+    .spark.bottom { animation-delay: .6s; }
+    .education { transition: border-color .25s, background-color .25s; }
+    .education:hover, .education:target { border-color: #716187; background-color: #1e1d27; }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(.8rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes orbit-in {
+      from { opacity: 0; transform: rotate(-57deg) scale(.86); }
+      to { opacity: 1; transform: rotate(-38deg) scale(1); }
+    }
+
+    @keyframes glint {
+      0% { opacity: 0; transform: scale(.65); }
+      55% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: .8; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     @media (max-width: 44rem) {
       .wrap { width: calc(100% - 2rem); }
@@ -131,7 +164,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .button { transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
       .button:hover { transform: none; }
     }
   </style>
@@ -139,7 +172,7 @@
 <body>
   <header class="wrap masthead">
     <a class="brand" href="#top">Niharika Kadu</a>
-    <nav aria-label="Main navigation"><a class="nav-link" href="#education">Education</a></nav>
+    <nav aria-label="Main navigation"><a class="nav-link" href="#education">Education</a><a class="nav-link" href="#projects">Projects</a></nav>
   </header>
 
   <main id="top" class="wrap">
@@ -162,6 +195,10 @@
         <p class="degree">Bachelor of Computer Applications</p>
         <p class="year">First year</p>
       </div>
+    </section>
+    <section id="projects" class="education projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p>Project links will be added here.</p>
     </section>
   </main>
 
